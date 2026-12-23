@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a2018">
+  <meta name="description" content="Sign in to your Aurelia demo account or open a local demo profile.">
+  <title>Sign in — Aurelia</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="auth-body">
+  <a class="skip-link" href="#authMain">Skip to sign in</a>
+
+  <main class="auth-shell" id="authMain">
+    <section class="auth-aside" aria-label="About Aurelia">
+      <div class="auth-orbit" aria-hidden="true"></div>
+      <div class="auth-aside__top">
+        <a class="brand" href="index.html" aria-label="Aurelia home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36">
+              <rect width="36" height="36" rx="11" fill="#D9F27C"/>
+              <path d="M9.6 26.2C9.9 17.2 15.2 9.6 26.4 9.6c-.2 8.9-5.5 16.6-16.8 16.6Z" fill="#10231C"/>
+              <path d="M10 26c4.8-1.7 10.2-6 13.2-12.4" fill="none" stroke="#D9F27C" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>Aurelia</span>
+        </a>
+        <a class="auth-back" href="index.html"><span data-icon="arrow-left" data-size="13"></span> Back to home</a>
+      </div>
+
+      <div class="auth-aside__content">
+        <span class="eyebrow eyebrow--light">Your money, in good hands</span>
+        <h1>Welcome to a <em>calmer</em> way to bank.</h1>
+        <p class="auth-aside__copy">
+          One thoughtful home for your everyday money, your bigger goals, and
+          everything in between. No branches, no jargon, no surprises.
+        </p>
+
+        <div class="auth-quote">
+          <div class="auth-quote__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="auth-quote__text">“I finally opened my banking app and felt... relieved? Didn't know that was an option.”</p>
+          <div class="auth-quote__person">
+            <span class="avatar avatar--sky">MT</span>
+            <span>Marcus T. · Aurelia member</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-aside__foot">
+        <span data-icon="shield-check" data-size="13"></span>
+        <span>256-bit encryption · Biometric sign-in · 24/7 fraud monitoring</span>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-panel__inner">
+        <div class="auth-mobile-brand">
+          <a class="brand brand--sm" href="index.html" aria-label="Aurelia home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36">
+                <rect width="36" height="36" rx="11" fill="#D9F27C"/>
+                <path d="M9.6 26.2C9.9 17.2 15.2 9.6 26.4 9.6c-.2 8.9-5.5 16.6-16.8 16.6Z" fill="#10231C"/>
+                <path d="M10 26c4.8-1.7 10.2-6 13.2-12.4" fill="none" stroke="#D9F27C" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>Aurelia</span>
+          </a>
+          <a class="auth-back" href="index.html"><span data-icon="arrow-left" data-size="13"></span> Home</a>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button class="auth-tab is-active" type="button" role="tab" id="tabSignin" aria-selected="true" aria-controls="signinPanel" data-auth-mode="signin">Sign in</button>
+          <button class="auth-tab" type="button" role="tab" id="tabSignup" aria-selected="false" aria-controls="signupPanel" data-auth-mode="signup">Open an account</button>
+        </div>
+
+        <div class="signin-panel" id="signinPanel" role="tabpanel" aria-labelledby="tabSignin" data-auth-panel="signin">
+          <span class="auth-panel__eyebrow">Welcome back</span>
+          <h1 class="auth-title">Good to see you <em>again.</em></h1>
+          <p class="auth-sub">Sign in to pick up right where you left off.</p>
+
+          <form class="auth-form" id="signinForm" novalidate>
+            <div class="field" data-field="email">
+              <label for="signinEmail">Email address</label>
+              <div class="input-wrap">
+                <span data-icon="mail" data-size="17"></span>
+                <input class="input" id="signinEmail" name="email" type="email" placeholder="you@example.com" autocomplete="username" inputmode="email" required>
+              </div>
+              <div class="field__error" data-error></div>
+            </div>
+
+            <div class="field" data-field="password">
+              <div class="auth-form__top-row">
+                <label for="signinPassword">Password</label>
+                <button class="auth-forgot" type="button" data-forgot>Forgot password?</button>
+              </div>
+              <div class="input-wrap input-wrap--password">
+                <span data-icon="lock-keyhole" data-size="17"></span>
+                <input class="input" id="signinPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button class="input-toggle" type="button" aria-label="Show password" data-password-toggle="signinPassword">
+                  <span data-icon="eye" data-size="17"></span>
+                </button>
+              </div>
+              <div class="field__error" data-error></div>
+            </div>
+
+            <div class="auth-form__meta">
+              <label class="check">
+                <input type="checkbox" name="remember" checked>
+                <span>Keep me signed in on this device</span>
+              </label>
+            </div>
+
+            <button class="btn btn--dark btn--block" id="signinSubmit" type="submit">
+              <span data-button-label>Sign in securely</span>
+              <span data-icon="arrow-right" data-size="16" class="icon--arrow"></span>
+            </button>
+          </form>
+
+          <div class="auth-divider">or try it first</div>
+
+          <div class="demo-card">
+            <div class="demo-card__head">
+              <span class="chip">Demo access</span>
+              <span>No sign-up needed</span>
+            </div>
+            <div class="demo-creds">
+              <span>Email <code>alex@aurelia.demo</code></span>
+              <span>Password <code>aurelia123</code></span>
+            </div>
+            <button class="btn" id="demoLogin" type="button">
+              <span data-button-label>Continue with demo account</span>
+              <span data-icon="sparkles" data-size="14"></span>
+            </button>
+          </div>
+
+          <div class="auth-trust">
+            <span data-icon="lock-keyhole" data-size="11"></span>
+            <span>A local demo — nothing is sent anywhere. Your session stays in this browser.</span>
+          </div>
+
+          <p class="auth-switch">New to Aurelia? <button type="button" data-auth-mode="signup">Open an account</button></p>
+        </div>
+
+        <div class="signup-panel" id="signupPanel" role="tabpanel" aria-labelledby="tabSignup" data-auth-panel="signup" hidden>
+          <span class="auth-panel__eyebrow">Join Aurelia</span>
+          <h1 class="auth-title">Let's get you <em>set up.</em></h1>
+          <p class="auth-sub">A local demo profile, ready in about thirty seconds.</p>
+
+          <form class="auth-form" id="signupForm" novalidate>
+            <div class="field" data-field="name">
+              <label for="signupName">Full name</label>
+              <div class="input-wrap">
+                <span data-icon="user-round" data-size="17"></span>
+                <input class="input" id="signupName" name="name" type="text" placeholder="Alex Morgan" autocomplete="name" required>
+              </div>
+              <div class="field__error" data-error></div>
+            </div>
+
+            <div class="field" data-field="email">
+              <label for="signupEmail">Email address</label>
+              <div class="input-wrap">
+                <span data-icon="mail" data-size="17"></span>
+                <input class="input" id="signupEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+              </div>
+              <div class="field__error" data-error></div>
+            </div>
+
+            <div class="field" data-field="password">
+              <label for="signupPassword">Create a password</label>
+              <div class="input-wrap input-wrap--password">
+                <span data-icon="lock-keyhole" data-size="17"></span>
+                <input class="input" id="signupPassword" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+                <button class="input-toggle" type="button" aria-label="Show password" data-password-toggle="signupPassword">
+                  <span data-icon="eye" data-size="17"></span>
+                </button>
+              </div>
+              <div class="auth-password-meter" id="passwordMeter" data-score="0" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span class="field__hint" id="passwordHint">Use 8+ characters with a letter and a number.</span>
+              <div class="field__error" data-error></div>
+            </div>
+
+            <div class="field" data-field="terms">
+              <label class="check">
+                <input type="checkbox" id="signupTerms" name="terms" required>
+                <span>I understand this is a local demo. I'll use the <a href="legal.html#terms" style="text-decoration:underline;text-underline-offset:2px">demo terms</a> and won't enter real banking details.</span>
+              </label>
+              <div class="field__error" data-error></div>
+            </div>
+
+            <button class="btn btn--dark btn--block" id="signupSubmit" type="submit">
+              <span data-button-label>Create my demo account</span>
+              <span data-icon="arrow-right" data-size="16" class="icon--arrow"></span>
+            </button>
+          </form>
+
+          <div class="auth-trust">
+            <span data-icon="shield-check" data-size="11"></span>
+            <span>Demo only. Nothing is sent to a server or stored outside this browser.</span>
+          </div>
+
+          <p class="auth-switch">Already have a profile? <button type="button" data-auth-mode="signin">Sign in</button></p>
+        </div>
+      </div>
+
+      <footer class="auth-panel__foot">
+        <span>© <span data-year>2026</span> Aurelia · Fictional banking concept</span>
+        <span><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a></span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a2018">
+  <meta name="description" content="Aurelia online banking demo dashboard.">
+  <title>Overview — Aurelia</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#appView">Skip to main content</a>
+
+  <div class="app-shell">
+    <div class="app-scrim" data-sidebar-close></div>
+
+    <aside class="app-sidebar" id="appSidebar" aria-label="Online banking navigation">
+      <div class="app-sidebar__head">
+        <a class="brand brand--sm app-brand" href="index.html" aria-label="Aurelia home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36">
+              <rect width="36" height="36" rx="11" fill="#D9F27C"/>
+              <path d="M9.6 26.2C9.9 17.2 15.2 9.6 26.4 9.6c-.2 8.9-5.5 16.6-16.8 16.6Z" fill="#10231C"/>
+              <path d="M10 26c4.8-1.7 10.2-6 13.2-12.4" fill="none" stroke="#D9F27C" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>Aurelia</span>
+        </a>
+        <span class="app-sidebar__tag">Online banking</span>
+        <button class="sidebar-close" type="button" aria-label="Close navigation" data-sidebar-close>
+          <span data-icon="x" data-size="18"></span>
+        </button>
+      </div>
+
+      <nav class="app-nav" aria-label="Banking">
+        <span class="app-nav__label">Banking</span>
+        <button class="app-nav__item is-active" type="button" data-view="overview" aria-current="page">
+          <span data-icon="layout-dashboard" data-size="19"></span>
+          <span>Overview</span>
+        </button>
+        <button class="app-nav__item" type="button" data-view="accounts">
+          <span data-icon="landmark" data-size="19"></span>
+          <span>Accounts</span>
+        </button>
+        <button class="app-nav__item" type="button" data-view="transactions">
+          <span data-icon="receipt-text" data-size="19"></span>
+          <span>Transactions</span>
+        </button>
+        <button class="app-nav__item" type="button" data-view="transfers">
+          <span data-icon="arrow-left-right" data-size="19"></span>
+          <span>Transfers</span>
+        </button>
+        <button class="app-nav__item" type="button" data-view="bills">
+          <span data-icon="receipt" data-size="19"></span>
+          <span>Bill pay</span>
+          <span class="app-nav__badge" id="navBillCount">4</span>
+        </button>
+        <button class="app-nav__item" type="button" data-view="cards">
+          <span data-icon="credit-card" data-size="19"></span>
+          <span>Cards</span>
+          <span class="app-nav__badge app-nav__badge--dot" id="navCardState" hidden></span>
+        </button>
+
+        <span class="app-nav__label app-nav__label--second">Planning</span>
+        <button class="app-nav__item" type="button" data-view="insights">
+          <span data-icon="chart-pie" data-size="19"></span>
+          <span>Insights</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-goal">
+        <div class="sidebar-goal__art" aria-hidden="true">
+          <span data-icon="plane" data-size="17"></span>
+        </div>
+        <span class="sidebar-goal__eyebrow">Goal spotlight</span>
+        <strong class="sidebar-goal__title" id="sidebarGoalTitle">Japan escape</strong>
+        <p class="sidebar-goal__copy" id="sidebarGoalCopy">You're 71% of the way there. Keep going.</p>
+        <div class="progress progress--lime sidebar-goal__bar"><span id="sidebarGoalBar" style="width:71%"></span></div>
+        <button class="sidebar-goal__link" type="button" data-view="insights">View all goals <span data-icon="arrow-right" data-size="14"></span></button>
+      </div>
+
+      <div class="app-sidebar__user">
+        <span class="avatar avatar--sand avatar--sm" id="sidebarAvatar">AM</span>
+        <div class="app-sidebar__user-text">
+          <strong id="sidebarName">Alex Morgan</strong>
+          <span id="sidebarEmail">alex@aurelia.demo</span>
+        </div>
+        <button class="app-sidebar__logout" type="button" aria-label="Sign out" title="Sign out" data-logout>
+          <span data-icon="log-out" data-size="17"></span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <button class="topbar-menu" type="button" aria-label="Open navigation" data-sidebar-open>
+          <span data-icon="menu" data-size="20"></span>
+        </button>
+
+        <div class="topbar__title">
+          <span>Aurelia Online</span>
+          <strong id="topbarTitle">Overview</strong>
+        </div>
+
+        <form class="topbar__search" id="globalSearch" role="search">
+          <span data-icon="search" data-size="17"></span>
+          <input id="globalSearchInput" type="search" placeholder="Search transactions, merchants…" aria-label="Search transactions" autocomplete="off">
+          <kbd>/</kbd>
+        </form>
+
+        <div class="topbar__right">
+          <span class="topbar__date" id="topbarDate"><span data-icon="calendar" data-size="15"></span><span></span></span>
+          <button class="topbar-icon" id="notifButton" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notifPanel">
+            <span data-icon="bell" data-size="19"></span>
+            <span class="topbar-icon__dot" id="notifDot"></span>
+          </button>
+          <button class="topbar-profile" id="profileButton" type="button" aria-label="Account menu" aria-expanded="false" aria-controls="profilePanel">
+            <span class="avatar avatar--sm avatar--sand" id="topbarAvatar">AM</span>
+            <span data-icon="chevron-down" data-size="14"></span>
+          </button>
+        </div>
+
+        <div class="popover notif-panel" id="notifPanel" hidden>
+          <div class="popover__head">
+            <div>
+              <strong>Notifications</strong>
+              <span id="notifSub">You're all caught up</span>
+            </div>
+            <button type="button" class="popover__action" id="markAllRead">Mark all read</button>
+          </div>
+          <div class="notif-list" id="notifList"></div>
+        </div>
+
+        <div class="popover profile-panel" id="profilePanel" hidden>
+          <div class="profile-panel__head">
+            <span class="avatar avatar--sand" id="profileAvatar">AM</span>
+            <div>
+              <strong id="profileName">Alex Morgan</strong>
+              <span id="profileEmail">alex@aurelia.demo</span>
+            </div>
+          </div>
+          <div class="profile-panel__meta">
+            <span class="chip">Demo profile</span>
+            <span>Local to this browser</span>
+          </div>
+          <button class="profile-menu__item" type="button" data-reset-demo>
+            <span data-icon="rotate-ccw" data-size="16"></span>
+            <span>Reset demo data</span>
+          </button>
+          <button class="profile-menu__item profile-menu__item--danger" type="button" data-logout>
+            <span data-icon="log-out" data-size="16"></span>
+            <span>Sign out</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-view" id="appView" tabindex="-1">
+        <!-- Rendered by app.js -->
+      </main>
+
+      <footer class="app-footer">
+        <span>© <span data-year>2026</span> Aurelia · Fictional banking demo</span>
+        <span>All figures are illustrative. Data lives only in this browser.</span>
+      </footer>
+    </div>
+
+    <nav class="app-bottom-nav" aria-label="Quick navigation">
+      <button type="button" class="is-active" data-view="overview">
+        <span data-icon="layout-dashboard" data-size="20"></span>
+        <span>Home</span>
+      </button>
+      <button type="button" data-view="accounts">
+        <span data-icon="landmark" data-size="20"></span>
+        <span>Accounts</span>
+      </button>
+      <button type="button" class="app-bottom-nav__primary" data-view="transfers" aria-label="Transfer money">
+        <span class="app-bottom-nav__plus"><span data-icon="arrow-left-right" data-size="20"></span></span>
+        <span>Transfer</span>
+      </button>
+      <button type="button" data-view="bills">
+        <span data-icon="receipt" data-size="20"></span>
+        <span>Bills</span>
+      </button>
+      <button type="button" data-view="cards">
+        <span data-icon="credit-card" data-size="20"></span>
+        <span>Cards</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modalRoot"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

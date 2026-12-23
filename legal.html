@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a2018">
+  <meta name="description" content="Legal, privacy, disclosures, and cookie notes for the Aurelia fictional banking demo.">
+  <title>Legal &amp; privacy — Aurelia</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    .legal-body {
+      background:
+        radial-gradient(900px 420px at 85% -120px, rgba(217, 242, 124, 0.16), transparent 60%),
+        var(--cream);
+      color: var(--ink);
+    }
+
+    .legal-top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 244, 237, 0.86);
+      border-bottom: 1px solid rgba(213, 210, 199, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .legal-top__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 74px;
+    }
+
+    .legal-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 550;
+    }
+
+    .legal-nav a:not(.btn) {
+      transition: color 0.2s ease;
+    }
+
+    .legal-nav a:not(.btn):hover {
+      color: var(--ink);
+    }
+
+    .legal-hero {
+      padding: 74px 0 42px;
+    }
+
+    .legal-hero__inner {
+      max-width: 780px;
+    }
+
+    .legal-hero h1 {
+      margin-top: 16px;
+      font-size: clamp(42px, 6vw, 68px);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.058em;
+    }
+
+    .legal-hero h1 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .legal-hero p {
+      margin-top: 18px;
+      max-width: 610px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .legal-hero__meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
+      padding-bottom: 90px;
+    }
+
+    .legal-toc {
+      position: sticky;
+      top: 104px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .legal-toc__card {
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .legal-toc__label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--muted-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .legal-toc nav {
+      display: grid;
+      gap: 2px;
+    }
+
+    .legal-toc nav a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .legal-toc nav a:hover {
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .legal-toc nav a span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      background: var(--cream);
+      color: var(--moss);
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+
+    .legal-toc__note {
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .legal-toc__note span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(217, 242, 124, 0.16);
+      color: var(--lime);
+    }
+
+    .legal-toc__note strong {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .legal-toc__note p {
+      margin-top: 5px;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+
+    .legal-toc__back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .legal-toc__back:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--white);
+    }
+
+    .legal-content {
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .legal-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 21px 22px;
+      border-radius: 22px;
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .legal-notice__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--ink);
+      color: var(--lime);
+      flex: 0 0 auto;
+    }
+
+    .legal-notice strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .legal-notice p {
+      margin-top: 4px;
+      color: rgba(16, 35, 28, 0.74);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .legal-section {
+      padding: 30px;
+      scroll-margin-top: 104px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .legal-section__head {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .legal-section__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 35px;
+      height: 35px;
+      margin-top: 3px;
+      border-radius: 10px;
+      background: var(--lime-wash);
+      color: #4f641d;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-style: italic;
+      flex: 0 0 auto;
+    }
+
+    .legal-section__head h2 {
+      font-size: clamp(23px, 2.6vw, 29px);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+    }
+
+    .legal-section__head p {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .legal-section__body {
+      display: grid;
+      gap: 15px;
+      color: #40534a;
+      font-size: 14px;
+      line-height: 1.72;
+    }
+
+    .legal-section__body h3 {
+      margin-top: 9px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .legal-section__body p strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .legal-section__body ul {
+      display: grid;
+      gap: 8px;
+      padding-left: 2px;
+    }
+
+    .legal-section__body ul li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .legal-section__body ul li::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--moss);
+    }
+
+    .legal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .legal-table th,
+    .legal-table td {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .legal-table th {
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .legal-table td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .legal-table code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+
+    .legal-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .legal-callout .icon {
+      margin-top: 2px;
+      color: var(--moss);
+    }
+
+    .legal-footer {
+      padding: 30px 0 38px;
+      border-top: 1px solid var(--line);
+    }
+
+    .legal-footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px 26px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .legal-footer__links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-weight: 600;
+    }
+
+    .legal-footer__links a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 960px) {
+      .legal-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .legal-toc {
+        position: static;
+      }
+
+      .legal-toc__card nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .legal-toc__card nav a {
+        justify-content: center;
+        padding: 9px 6px;
+        font-size: 12px;
+      }
+
+      .legal-toc__note {
+        display: none;
+      }
+
+      .legal-toc__back {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .legal-nav a:not(.btn) {
+        display: none;
+      }
+
+      .legal-hero {
+        padding: 48px 0 28px;
+      }
+
+      .legal-hero p {
+        font-size: 14.5px;
+      }
+
+      .legal-section {
+        padding: 22px 19px;
+        border-radius: 21px;
+      }
+
+      .legal-toc__card nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .legal-notice {
+        padding: 18px;
+      }
+
+      .legal-table {
+        display: block;
+        overflow-x: auto;
+      }
+
+      .legal-table td:first-child {
+        white-space: normal;
+      }
+
+      .legal-footer__inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body class="legal-body">
+  <a class="skip-link" href="#legalContent">Skip to legal content</a>
+
+  <header class="legal-top">
+    <div class="container legal-top__inner">
+      <a class="brand brand--sm" href="index.html" aria-label="Aurelia home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="11" fill="#D9F27C"/>
+            <path d="M9.6 26.2C9.9 17.2 15.2 9.6 26.4 9.6c-.2 8.9-5.5 16.6-16.8 16.6Z" fill="#10231C"/>
+            <path d="M10 26c4.8-1.7 10.2-6 13.2-12.4" fill="none" stroke="#D9F27C" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Aurelia</span>
+      </a>
+      <nav class="legal-nav" aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="index.html#security">Security</a>
+        <a href="login.html">Sign in</a>
+        <a class="btn btn--dark btn--sm" href="app.html?demo=1">Open demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="legal-hero">
+      <div class="container legal-hero__inner">
+        <div class="eyebrow"><span data-icon="scale" data-size="14"></span> Legal &amp; privacy</div>
+        <h1>The fine print, <em>in plain sight.</em></h1>
+        <p>Plain-language notes on privacy, demo terms, disclosures, and what this fictional bank keeps in your browser. Short version: Aurelia is a front-end demo, not a real bank, and nothing you type here leaves your device.</p>
+        <div class="legal-hero__meta">
+          <span class="chip chip--lime"><span data-icon="leaf" data-size="13"></span> Fictional demo</span>
+          <span class="chip"><span data-icon="clock" data-size="13"></span> Last updated December 19, 2026</span>
+          <span class="chip"><span data-icon="lock-keyhole" data-size="13"></span> No server, no tracking</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container legal-layout">
+      <aside class="legal-toc" aria-label="On this page">
+        <div class="legal-toc__card">
+          <span class="legal-toc__label">On this page</span>
+          <nav>
+            <a href="#privacy"><span>01</span> Privacy</a>
+            <a href="#terms"><span>02</span> Terms</a>
+            <a href="#disclosures"><span>03</span> Disclosures</a>
+            <a href="#cookies"><span>04</span> Cookies &amp; storage</a>
+          </nav>
+        </div>
+        <div class="legal-toc__note">
+          <span data-icon="shield-check" data-size="17"></span>
+          <strong>Nothing leaves this browser</strong>
+          <p>Aurelia has no backend. Every balance, transfer, and profile on this site lives in local and session storage on this device.</p>
+        </div>
+        <a class="legal-toc__back" href="index.html"><span data-icon="arrow-left" data-size="14"></span> Back to home</a>
+      </aside>
+
+      <div class="legal-content" id="legalContent">
+        <div class="legal-notice" role="note">
+          <span class="legal-notice__icon" data-icon="info" data-size="18"></span>
+          <div>
+            <strong>Aurelia is a fictional bank, built as a front-end demo.</strong>
+            <p>It is not a real financial institution and does not offer real accounts, cards, loans, or payment services. Every balance, rate, transaction, review, and routing number on this site is invented for illustration. Nothing here is FDIC-insured, and no real money can be deposited, moved, or withdrawn.</p>
+          </div>
+        </div>
+
+        <section class="legal-section" id="privacy" aria-labelledby="privacyTitle">
+          <div class="legal-section__head">
+            <span class="legal-section__num" aria-hidden="true">01</span>
+            <div>
+              <h2 id="privacyTitle">Privacy notice</h2>
+              <p>What this demo stores, where it lives, and how to erase it.</p>
+            </div>
+          </div>
+          <div class="legal-section__body">
+            <h3>Your data stays on this device</h3>
+            <p>Aurelia is a static website with <strong>no server, no database, and no analytics</strong>. Information you enter — your name and email when you create a local profile, transfers you make, recipients and goals you add, card controls you change — is stored only in your browser's local storage (and briefly in session storage while you're signed in). It is never transmitted to us or to anyone else, because there is nowhere for it to go.</p>
+
+            <h3>What you might enter</h3>
+            <ul>
+              <li><strong>Demo sign-up details:</strong> a name, email address, and password. The password is turned into a non-cryptographic digest before being saved, purely so the demo doesn't keep it as plain text. This is not real security and must not be used with a password you use anywhere else.</li>
+              <li><strong>Demo banking activity:</strong> transactions, account changes, transfers, bill payments, deposits, card settings, recipients, and savings goals you create while exploring.</li>
+              <li><strong>Sign-in state:</strong> a small session record that remembers who is signed in on this browser.</li>
+            </ul>
+            <p>Please don't enter real account numbers, real card numbers, real passwords, or other sensitive personal information. The demo fields are not built for it.</p>
+
+            <h3>No tracking, no sharing</h3>
+            <p>We don't use advertising pixels, analytics scripts, third-party fonts, or social widgets. Fonts and icons are bundled with the site itself. Because no information is collected by a server, nothing is sold, rented, or shared with third parties.</p>
+
+            <h3>Erasing your data</h3>
+            <p>Signing out ends your session but keeps your demo workspace on the device so you can pick up later. To wipe everything, use <strong>Reset demo data</strong> in the account menu, or clear site data for this page in your browser settings. Clearing site data removes your profile and every trace of the demo from this browser.</p>
+
+            <h3>Children's privacy</h3>
+            <p>This demo is intended for a general technical audience and is not directed to children under 13. Because the site collects nothing, it does not knowingly collect personal information from anyone.</p>
+
+            <div class="legal-callout">
+              <span data-icon="info" data-size="16"></span>
+              <span>This notice is illustrative wording for a fictional demo, not legal advice or a binding privacy policy for a real business. If you adapt this template, replace it with a policy reviewed for your actual data practices.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="legal-section" id="terms" aria-labelledby="termsTitle">
+          <div class="legal-section__head">
+            <span class="legal-section__num" aria-hidden="true">02</span>
+            <div>
+              <h2 id="termsTitle">Demo terms of use</h2>
+              <p>The ground rules for exploring the Aurelia demo.</p>
+            </div>
+          </div>
+          <div class="legal-section__body">
+            <h3>1. Acceptance</h3>
+            <p>By opening this website or the online banking demo, you agree to these demo terms. If you don't agree, please close the site. "Aurelia," "we," and "us" refer to this fictional demo experience.</p>
+
+            <h3>2. A fictional service</h3>
+            <p>Aurelia is a <strong>front-end demonstration of a digital banking interface</strong>. It is not a bank, money services business, lender, broker, or financial adviser. No account is opened, no funds are held, and no payment instruction is executed. Balances, rates, rewards, reviews, routing numbers, and card numbers are fictional.</p>
+
+            <h3>3. Your licence to use the demo</h3>
+            <p>You may view, interact with, and adapt this demo for personal learning or evaluation. You may not present it as a real financial institution, use it to deceive anyone, or deploy it with real customer data.</p>
+
+            <h3>4. Acceptable use</h3>
+            <ul>
+              <li>Don't enter real banking credentials, card numbers, or other sensitive personal data.</li>
+              <li>Don't use the demo to mislead someone into thinking you represent a real bank.</li>
+              <li>Don't attempt to attack, overload, or disrupt the site or any service used to host it.</li>
+            </ul>
+
+            <h3>5. No warranty</h3>
+            <p>The demo is provided <strong>"as is" and "as available,"</strong> without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, and non-infringement. The calculator-style figures and projected savings are illustrative only and may be inaccurate or incomplete.</p>
+
+            <h3>6. Limitation of liability</h3>
+            <p>To the fullest extent permitted by law, the author of this demo is not liable for any indirect, incidental, special, or consequential damages arising from your use of, or inability to use, the demo. Because the demo involves no real funds or services, this limitation is intended to be broad.</p>
+
+            <h3>7. Changes and availability</h3>
+            <p>Features and copy may change at any time and without notice. The demo may be unavailable at any moment and doesn't promise any uptime or data retention. Local demo data can be cleared by your browser at any time.</p>
+
+            <h3>8. Governing law</h3>
+            <p>These illustrative terms would, in a real product, be governed by the laws of the jurisdiction where the service provider operates, without regard to conflict-of-law rules. Here they are simply part of the fiction.</p>
+          </div>
+        </section>
+
+        <section class="legal-section" id="disclosures" aria-labelledby="disclosuresTitle">
+          <div class="legal-section__head">
+            <span class="legal-section__num" aria-hidden="true">03</span>
+            <div>
+              <h2 id="disclosuresTitle">Important disclosures</h2>
+              <p>Where the numbers come from — and why none of them are offers.</p>
+            </div>
+          </div>
+          <div class="legal-section__body">
+            <h3>Illustrative figures</h3>
+            <p>All balances, interest rates, annual percentage yields (APY), credit limits, cash-flow charts, spending breakdowns, budgets, and goal projections shown in the demo are invented for illustration. They are not offers, quotes, or predictions of any real product.</p>
+
+            <h3>Deposit accounts</h3>
+            <p><strong>Everyday Checking</strong> and <strong>High-Yield Savings</strong> are fictional accounts. The displayed "4.60% APY" and "1.00% APY" are placeholder marketing figures. In a real product, APYs are variable, may change after account opening, and may be subject to minimum balance requirements and compounding assumptions. The demo's interest transactions are seeded data, not real accruals.</p>
+
+            <h3>Credit card</h3>
+            <p>The <strong>Platinum Card</strong> and its "0% intro APR," $12,000 credit limit, $2,100 balance, and due date are fictional. Real credit products involve credit approval, variable rates, fees, and detailed terms that this demo does not model. Making a "card payment" in the demo simply adjusts local numbers.</p>
+
+            <h3>Not FDIC insured — because there is no bank</h3>
+            <p>Aurelia is not a bank and is not a member of the FDIC or any other deposit insurance scheme. Nothing in this demo represents an insured deposit, because no deposit exists. No real routing or account number is valid.</p>
+
+            <h3>Not financial, legal, or tax advice</h3>
+            <p>Budget suggestions, "smart nudges," savings benchmarks, and goal progress are simple arithmetic illustrations. They don't take your circumstances into account and aren't financial, investment, legal, or tax advice. Consider talking to a qualified professional before making real financial decisions.</p>
+
+            <h3>Demo transfers and payments</h3>
+            <p>Transfers, bill payments, mobile check deposits, card payments, and goal contributions update only the demo data stored in your browser. No payment network is contacted, no biller receives funds, and no message is sent to any recipient.</p>
+
+            <div class="legal-callout">
+              <span data-icon="triangle-alert" data-size="16"></span>
+              <span>Regulatory disclosures for real financial products are detailed and jurisdiction-specific. This page is a clearly labeled placeholder for a fictional demo and isn't suitable for a real bank or fintech without a full compliance review.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="legal-section" id="cookies" aria-labelledby="cookiesTitle">
+          <div class="legal-section__head">
+            <span class="legal-section__num" aria-hidden="true">04</span>
+            <div>
+              <h2 id="cookiesTitle">Cookies &amp; browser storage</h2>
+              <p>No cookie banner needed — just a few local keys.</p>
+            </div>
+          </div>
+          <div class="legal-section__body">
+            <h3>No tracking cookies</h3>
+            <p>Aurelia does not set cookies, run analytics, or load third-party embeds. The site does use your browser's <strong>localStorage</strong> and <strong>sessionStorage</strong> to keep the demo working between visits. You can view or clear these keys in your browser's developer tools at any time.</p>
+
+            <table class="legal-table" aria-label="Browser storage keys used by the demo">
+              <thead>
+                <tr>
+                  <th scope="col">Key</th>
+                  <th scope="col">Storage</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>aurelia.session.v1</code></td>
+                  <td>localStorage when "Remember me" is checked; sessionStorage otherwise</td>
+                  <td>Keeps you signed in to the demo on this browser and remembers the display name and email of the active demo session.</td>
+                </tr>
+                <tr>
+                  <td><code>aurelia.profile.v1</code></td>
+                  <td>localStorage</td>
+                  <td>Stores the single local profile created through the "Open account" sign-up form, including the demo password digest.</td>
+                </tr>
+                <tr>
+                  <td><code>aurelia.state.v1::&lt;email&gt;</code></td>
+                  <td>localStorage</td>
+                  <td>Stores the demo workspace for that email: accounts, transactions, transfers, bills, recipients, goals, cards, notifications, and display preferences.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>Remember me</h3>
+            <p>Leaving "Remember me" checked keeps your session in localStorage so you stay signed in after closing the tab. Unchecking it stores the session (or the demo sign-in) in sessionStorage so it clears when the tab or window closes. Signing out removes only the session key — your demo workspace stays until you reset it or clear site data.</p>
+
+            <h3>Self-hosted assets</h3>
+            <p>Typefaces (DM Sans and Instrument Serif) and interface icons are served from this site's own files. There are no requests to external font networks, script CDNs, or image hosts, so simply loading a page doesn't share your IP address with a third party.</p>
+
+            <div class="legal-callout">
+              <span data-icon="leaf" data-size="16"></span>
+              <span>Want a clean slate? Open the profile menu inside the demo and choose <strong>Reset demo data</strong>, or clear this site's data in your browser settings to remove the profile, session, and workspace together.</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="legal-footer">
+    <div class="container legal-footer__inner">
+      <span>© <span data-year>2026</span> Aurelia. A fictional bank built as a front-end demo.</span>
+      <div class="legal-footer__links">
+        <a href="index.html">Home</a>
+        <a href="login.html">Sign in</a>
+        <a href="app.html?demo=1">Open demo</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#disclosures">Disclosures</a>
+        <a href="#cookies">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script>
+    (function () {
+      if (window.AureliaIcons) window.AureliaIcons.hydrate(document);
+      document.querySelectorAll('[data-year]').forEach(function (node) {
+        node.textContent = String(new Date().getFullYear());
+      });
+    })();
+  </script>
+</body>
+</html>

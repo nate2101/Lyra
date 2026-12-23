@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10231c">
+  <meta name="description" content="Aurelia is a beautifully simple banking concept with smart checking, high-yield savings, and cards that help your money go further.">
+  <title>Aurelia — Banking that feels like a breath of fresh air</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <div class="container announcement__inner">
+      <span class="announcement__tag">New</span>
+      <span>4.60% APY on High-Yield Savings. Your money should be working as hard as you do.</span>
+      <a href="#accounts">Explore savings <span data-icon="arrow-right" data-size="12"></span></a>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Aurelia home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="11" fill="#D9F27C"/>
+            <path d="M9.6 26.2C9.9 17.2 15.2 9.6 26.4 9.6c-.2 8.9-5.5 16.6-16.8 16.6Z" fill="#10231C"/>
+            <path d="M10 26c4.8-1.7 10.2-6 13.2-12.4" fill="none" stroke="#D9F27C" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Aurelia</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#accounts">Accounts</a>
+        <a href="#why">Why Aurelia</a>
+        <a href="#security">Security</a>
+        <a href="#faq">Help</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="site-login" href="login.html">Log in</a>
+        <a class="btn btn--dark btn--sm" href="login.html?mode=signup">
+          Open an account
+          <span data-icon="arrow-up-right" data-size="15" class="icon--arrow"></span>
+        </a>
+        <button class="site-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav" data-site-menu>
+          <span data-icon="menu" data-size="20"></span>
+        </button>
+      </div>
+
+      <div class="site-mobile-nav" id="mobileNav" data-mobile-nav>
+        <ul>
+          <li><a href="#accounts">Accounts <span data-icon="arrow-up-right" data-size="16"></span></a></li>
+          <li><a href="#why">Why Aurelia <span data-icon="arrow-up-right" data-size="16"></span></a></li>
+          <li><a href="#security">Security <span data-icon="arrow-up-right" data-size="16"></span></a></li>
+          <li><a href="#faq">Help <span data-icon="arrow-up-right" data-size="16"></span></a></li>
+        </ul>
+        <div class="mobile-nav-actions">
+          <a class="btn btn--ghost" href="login.html">Log in</a>
+          <a class="btn btn--dark" href="login.html?mode=signup">Open account</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="hero__rating">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar avatar--sm avatar--peach">PS</span>
+              <span class="avatar avatar--sm avatar--sky">MT</span>
+              <span class="avatar avatar--sm avatar--lime">ER</span>
+            </div>
+            <span class="hero__stars" aria-hidden="true">★★★★★</span>
+            <span>4.9 from 8,200+ happy members</span>
+          </div>
+
+          <h1 class="hero__title">
+            Banking that feels like
+            <span class="hero__accent">a breath of fresh air.</span>
+          </h1>
+
+          <p class="hero__sub">
+            No hidden fees. No fine-print games. Just beautifully simple checking,
+            savings, and cards that help your money get where you're going.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--dark btn--lg" href="login.html?mode=signup">
+              Open an account
+              <span data-icon="arrow-right" data-size="17" class="icon--arrow"></span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="app.html?demo=1">
+              <span class="play-dot"><span data-icon="play" data-size="10"></span></span>
+              Take the 60-second tour
+            </a>
+          </div>
+
+          <div class="hero__fine">
+            <span><span data-icon="check" data-size="13"></span> No monthly fees</span>
+            <span><span data-icon="check" data-size="13"></span> FDIC insured</span>
+            <span><span data-icon="check" data-size="13"></span> Set up in minutes</span>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero-stage" role="img" aria-label="A preview of the Aurelia app showing a total balance of $28,450.82, a debit card, a savings goal, and a payment notification.">
+            <div class="hero-stage__backdrop"></div>
+            <div class="hero-stage__ring"></div>
+            <div class="hero-stage__orb"></div>
+
+            <div class="mini-dash">
+              <div class="mini-dash__top">
+                <div>
+                  <span class="mini-dash__hello">Good morning,</span>
+                  <span class="mini-dash__name">Alex</span>
+                </div>
+                <div class="mini-dash__top-right">
+                  <span class="mini-bell"><span data-icon="bell" data-size="12"></span></span>
+                  <span class="avatar avatar--sm avatar--sand">AM</span>
+                </div>
+              </div>
+
+              <div class="mini-dash__balance-label">
+                Total balance
+                <span data-icon="eye" data-size="10"></span>
+              </div>
+              <div class="mini-dash__balance">$28,450.82</div>
+              <span class="mini-dash__delta"><span data-icon="trending-up" data-size="10"></span> 2.4% this month</span>
+
+              <div class="mini-dash__actions">
+                <span class="mini-action">
+                  <span><span data-icon="arrow-left-right" data-size="13"></span></span>
+                  Transfer
+                </span>
+                <span class="mini-action">
+                  <span><span data-icon="receipt-text" data-size="13"></span></span>
+                  Pay
+                </span>
+                <span class="mini-action">
+                  <span><span data-icon="banknote" data-size="13"></span></span>
+                  Deposit
+                </span>
+                <span class="mini-action">
+                  <span><span data-icon="snowflake" data-size="13"></span></span>
+                  Freeze
+                </span>
+              </div>
+
+              <div class="mini-dash__chart">
+                <span class="mini-dash__chart-label">LAST 6 MONTHS</span>
+                <svg viewBox="0 0 310 75" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="heroChartFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#D9F27C" stop-opacity=".62"/>
+                      <stop offset="100%" stop-color="#D9F27C" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 59 C24 58, 35 47, 57 50 S92 62, 116 42 S153 24, 177 33 S208 47, 232 31 S270 12, 310 17 L310 75 L0 75 Z" fill="url(#heroChartFill)"/>
+                  <path d="M0 59 C24 58, 35 47, 57 50 S92 62, 116 42 S153 24, 177 33 S208 47, 232 31 S270 12, 310 17" fill="none" stroke="#2F7252" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="310" cy="17" r="3.2" fill="#123027" stroke="#FFFDF8" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <div class="mini-dash__accounts">
+                <div class="mini-account">
+                  <span class="mini-account__icon"><span data-icon="wallet" data-size="13"></span></span>
+                  <div>
+                    <div class="mini-account__name">Everyday Checking</div>
+                    <div class="mini-account__sub">••4821</div>
+                  </div>
+                  <div class="mini-account__amount">$14,480.62</div>
+                </div>
+                <div class="mini-account">
+                  <span class="mini-account__icon"><span data-icon="piggy-bank" data-size="13"></span></span>
+                  <div>
+                    <div class="mini-account__name">High-Yield Savings</div>
+                    <div class="mini-account__sub">••7390 · 4.60% APY</div>
+                  </div>
+                  <div class="mini-account__amount">$16,070.20</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-bank-card bank-card" aria-hidden="true">
+              <div class="bank-card__top">
+                <div class="bank-card__brand">
+                  <span class="brand__mark">
+                    <svg viewBox="0 0 36 36">
+                      <rect width="36" height="36" rx="11" fill="#D9F27C"/>
+                      <path d="M9.6 26.2C9.9 17.2 15.2 9.6 26.4 9.6c-.2 8.9-5.5 16.6-16.8 16.6Z" fill="#10231C"/>
+                    </svg>
+                  </span>
+                  Aurelia
+                </div>
+                <span class="bank-card__kind">Signature</span>
+              </div>
+              <div class="bank-card__middle">
+                <span class="bank-card__chip"></span>
+                <span class="bank-card__contactless"><span data-icon="wifi" data-size="20"></span></span>
+              </div>
+              <div class="bank-card__number">
+                <span>5412&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;4821</span>
+              </div>
+              <div class="bank-card__bottom">
+                <div>
+                  <span class="bank-card__label">Cardholder</span>
+                  <span class="bank-card__value">ALEX MORGAN</span>
+                </div>
+                <div>
+                  <span class="bank-card__label">Expires</span>
+                  <span class="bank-card__value">09/29</span>
+                </div>
+                <div class="bank-card__network"><i></i><i></i></div>
+              </div>
+            </div>
+
+            <div class="float-card float-payment" aria-hidden="true">
+              <span class="float-payment__icon"><span data-icon="arrow-down-left" data-size="16"></span></span>
+              <div>
+                <div class="float-payment__title">Payment received</div>
+                <div class="float-payment__sub">Northwind Studio · Payroll</div>
+              </div>
+              <span class="float-payment__amount">+$4,120</span>
+            </div>
+
+            <div class="float-card float-goal" aria-hidden="true">
+              <div class="float-goal__top">
+                <span>Japan escape</span>
+                <span data-icon="plane" data-size="12"></span>
+              </div>
+              <div class="float-goal__bar"><span></span></div>
+              <div class="float-goal__bottom">
+                <span>$4,240 saved</span>
+                <strong>71%</strong>
+              </div>
+            </div>
+
+            <div class="float-card float-insight" aria-hidden="true">
+              <span class="float-insight__spark"><span data-icon="sparkles" data-size="14"></span></span>
+              <div class="float-insight__top"><span data-icon="chart-pie" data-size="11"></span> Money insight</div>
+              <div class="float-insight__text">You spent <strong>18% less</strong> on dining this month.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container trust-strip">
+        <div class="trust-strip__grid">
+          <div class="trust-item">
+            <span class="trust-item__icon"><span data-icon="landmark" data-size="17"></span></span>
+            <div>
+              <div class="trust-item__label">FDIC insured</div>
+              <div class="trust-item__sub">Up to $250,000 per depositor</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-item__icon"><span data-icon="map-pin" data-size="17"></span></span>
+            <div>
+              <div class="trust-item__label">55,000+ ATMs</div>
+              <div class="trust-item__sub">Fee-free, coast to coast</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-item__icon"><span data-icon="headset" data-size="17"></span></span>
+            <div>
+              <div class="trust-item__label">24/7 humans</div>
+              <div class="trust-item__sub">Real help, day or night</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-item__icon"><span data-icon="percent" data-size="17"></span></span>
+            <div>
+              <div class="trust-item__label">Zero surprises</div>
+              <div class="trust-item__sub">No hidden fees, ever</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section accounts-section" id="accounts">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading__main">
+            <span class="eyebrow">Accounts</span>
+            <h2 class="section-title">One home for every <em>money mood.</em></h2>
+          </div>
+          <p class="section-sub">
+            Whether you're paying rent or plotting an escape to Japan, there's a simple
+            place for it. No branches, no bureaucracy, no mystery fees.
+          </p>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <div class="plan__top">
+              <span class="plan__icon"><span data-icon="wallet" data-size="21"></span></span>
+              <span class="badge">For every day</span>
+            </div>
+            <h3 class="plan__name">Everyday Checking</h3>
+            <p class="plan__desc">Your daily money, minus the daily friction. Get paid early and spend without the fee anxiety.</p>
+            <div class="plan__price"><strong>$0</strong><span>per month</span></div>
+            <div class="plan__rate">1.00% APY on every dollar</div>
+            <ul class="plan__list">
+              <li><span data-icon="check" data-size="14"></span> No minimum balance or overdraft fees</li>
+              <li><span data-icon="check" data-size="14"></span> Get your paycheck up to 2 days early</li>
+              <li><span data-icon="check" data-size="14"></span> 55,000+ fee-free ATMs</li>
+              <li><span data-icon="check" data-size="14"></span> Instant card freeze from the app</li>
+            </ul>
+            <a class="btn btn--ghost" href="login.html?mode=signup">Open Everyday Checking <span data-icon="arrow-right" data-size="15" class="icon--arrow"></span></a>
+          </article>
+
+          <article class="plan plan--featured">
+            <div class="plan__top">
+              <span class="plan__icon"><span data-icon="piggy-bank" data-size="21"></span></span>
+              <span class="plan__badge"><span data-icon="star" data-size="10"></span> Most loved</span>
+            </div>
+            <h3 class="plan__name">High-Yield Savings</h3>
+            <p class="plan__desc">A better place for the money you're not spending. Watch it grow while you get on with your life.</p>
+            <div class="plan__price"><strong>4.60%</strong><span>APY</span></div>
+            <div class="plan__rate">No minimums. No monthly fees.</div>
+            <ul class="plan__list">
+              <li><span data-icon="check" data-size="14"></span> 4.60% APY, no hoops to jump through</li>
+              <li><span data-icon="check" data-size="14"></span> Goal buckets for the big and little things</li>
+              <li><span data-icon="check" data-size="14"></span> Automatic round-ups and recurring deposits</li>
+              <li><span data-icon="check" data-size="14"></span> Withdraw whenever you need it</li>
+            </ul>
+            <a class="btn btn--dark" href="login.html?mode=signup">Start saving <span data-icon="arrow-right" data-size="15" class="icon--arrow"></span></a>
+          </article>
+
+          <article class="plan">
+            <div class="plan__top">
+              <span class="plan__icon"><span data-icon="sparkles" data-size="21"></span></span>
+              <span class="badge">The upgrade</span>
+            </div>
+            <h3 class="plan__name">Aurelia Reserve</h3>
+            <p class="plan__desc">Premium everything: a metal card, higher savings yield, and a person who actually knows your name.</p>
+            <div class="plan__price"><strong>$12</strong><span>per month</span></div>
+            <div class="plan__rate">4.85% APY on savings</div>
+            <ul class="plan__list">
+              <li><span data-icon="check" data-size="14"></span> Brushed metal debit card</li>
+              <li><span data-icon="check" data-size="14"></span> Zero foreign transaction fees</li>
+              <li><span data-icon="check" data-size="14"></span> Airport lounge access</li>
+              <li><span data-icon="check" data-size="14"></span> Dedicated advisor, real human</li>
+            </ul>
+            <a class="btn btn--ghost" href="login.html?mode=signup">Go Reserve <span data-icon="arrow-right" data-size="15" class="icon--arrow"></span></a>
+          </article>
+        </div>
+
+        <p class="plans-note">
+          *Illustrative rates for this demo experience. High-Yield Savings annual percentage yields
+          are variable and subject to change. No minimum opening deposit is required for Everyday
+          Checking or High-Yield Savings. Aurelia is a fictional banking concept.
+        </p>
+      </div>
+    </section>
+
+    <section class="bento-section" id="why">
+      <div class="container">
+        <div class="bento-heading">
+          <span class="eyebrow">Why Aurelia</span>
+          <h2 class="section-title">Less banking admin.<br><em>More life.</em></h2>
+          <p class="section-sub">
+            We took the useful parts of banking, removed the annoying parts, and made
+            the whole thing feel a little more human.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento bento--insights">
+            <span class="bento__eyebrow">Spending, decoded</span>
+            <h3 class="bento__title">Your money, <em>in focus.</em></h3>
+            <p class="bento__copy">
+              Every purchase is sorted automatically, every trend explained in plain English.
+              Know where your money goes without building a spreadsheet.
+            </p>
+
+            <div class="insights-demo" aria-hidden="true">
+              <div class="donut">
+                <div class="donut__center">
+                  <span>SPENT THIS MONTH</span>
+                  <strong>$3,180</strong>
+                </div>
+              </div>
+              <div class="legend">
+                <div class="legend-row"><i style="background:#123027"></i><span>Housing</span><strong>$2,150</strong></div>
+                <div class="legend-row"><i style="background:#ff8a66"></i><span>Groceries</span><strong>$151</strong></div>
+                <div class="legend-row"><i style="background:#c7e85d"></i><span>Dining</span><strong>$57</strong></div>
+                <div class="legend-row"><i style="background:#6ba7b5"></i><span>Travel</span><strong>$328</strong></div>
+                <div class="legend-row"><i style="background:#ddd1f3"></i><span>Everything else</span><strong>$494</strong></div>
+              </div>
+            </div>
+
+            <div class="insight-note"><span data-icon="sparkles" data-size="13"></span> Dining is 18% below your monthly average. Nice.</div>
+            <a class="bento__link" href="app.html?demo=1">Take a look inside <span data-icon="arrow-right" data-size="14"></span></a>
+          </article>
+
+          <article class="bento bento--transfer">
+            <span class="bento__eyebrow">Move money</span>
+            <h3 class="bento__title">Instant, not <em>eventually.</em></h3>
+            <p class="bento__copy">
+              Send to anyone, split a bill, or tuck money away. It lands before the
+              group chat even notices.
+            </p>
+
+            <div class="transfer-demo" aria-hidden="true">
+              <div class="transfer-demo__row">
+                <span class="transfer-demo__avatar">MC</span>
+                <div>
+                  <div class="transfer-demo__label">SENDING TO</div>
+                  <div class="transfer-demo__name">Maya Chen</div>
+                </div>
+                <span class="transfer-demo__amount">$250</span>
+              </div>
+              <div class="transfer-demo__foot">
+                <span><span data-icon="zap" data-size="10"></span> Arrives instantly · No fee</span>
+                <span>From Checking</span>
+              </div>
+            </div>
+
+            <a class="bento__link" href="app.html?demo=1">Try a transfer <span data-icon="arrow-right" data-size="14"></span></a>
+          </article>
+
+          <article class="bento bento--goals">
+            <span class="bento__eyebrow">Goals, but easier</span>
+            <h3 class="bento__title">Make progress feel <em>visible.</em></h3>
+
+            <div class="goal-demo" aria-hidden="true">
+              <div class="goal-ring"><strong>71%</strong></div>
+              <div>
+                <div class="goal-demo__name">Japan escape</div>
+                <div class="goal-demo__sub">Flights, trains, and too much ramen</div>
+                <div class="goal-demo__bar"><span></span></div>
+                <div class="goal-demo__amounts"><span>$4,240 saved</span><span>$6,000 goal</span></div>
+              </div>
+            </div>
+
+            <a class="bento__link" href="app.html?demo=1">See your goals <span data-icon="arrow-right" data-size="14"></span></a>
+          </article>
+
+          <article class="bento bento--security">
+            <div style="max-width: calc(100% - 206px)">
+              <span class="bento__eyebrow">Safety, built in</span>
+              <h3 class="bento__title">Security that <em>never sleeps.</em></h3>
+              <p class="bento__copy">
+                Your money is watched over 24/7, while your card controls live right
+                in your pocket. Freeze, unfreeze, breathe.
+              </p>
+              <div class="security-features">
+                <span><span data-icon="fingerprint" data-size="12"></span> Face ID</span>
+                <span><span data-icon="lock-keyhole" data-size="12"></span> 256-bit encryption</span>
+                <span><span data-icon="bell" data-size="12"></span> Real-time alerts</span>
+              </div>
+              <a class="bento__link" href="#security">How we protect you <span data-icon="arrow-right" data-size="14"></span></a>
+            </div>
+
+            <div class="security-demo" aria-hidden="true">
+              <div class="security-fingerprint"><span data-icon="fingerprint" data-size="40"></span></div>
+              <div class="security-status"><i></i> All clear · No unusual activity</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="security-band" id="security">
+      <div class="container security-band__grid">
+        <div class="on-dark">
+          <span class="eyebrow eyebrow--light">Security by default</span>
+          <h2 class="section-title">Fort Knox energy.<br><em>Everyday simplicity.</em></h2>
+          <p class="security-band__copy">
+            Real security shouldn't feel like a chore. We use layered protection,
+            real-time monitoring, and good old-fashioned humans to keep your money
+            and your peace of mind right where they belong.
+          </p>
+          <div class="security-band__cta">
+            <a class="btn btn--lime" href="app.html?demo=1">Explore the secure demo <span data-icon="arrow-right" data-size="15" class="icon--arrow"></span></a>
+            <a class="btn btn--outline-light" href="#faq">Read the fine print</a>
+          </div>
+          <div class="security-band__badge"><span data-icon="badge-check" data-size="14"></span> Member FDIC · Deposits insured up to $250,000</div>
+        </div>
+
+        <div class="security-feature-grid">
+          <article class="security-feature">
+            <span class="security-feature__icon"><span data-icon="shield-check" data-size="19"></span></span>
+            <h3>Real-time fraud watch</h3>
+            <p>Unusual activity is spotted and flagged before it becomes a problem. You'll know the second we do.</p>
+          </article>
+          <article class="security-feature">
+            <span class="security-feature__icon"><span data-icon="fingerprint" data-size="19"></span></span>
+            <h3>Biometric sign-in</h3>
+            <p>Your face or fingerprint is all it takes. No passwords to remember, nothing to write on a sticky note.</p>
+          </article>
+          <article class="security-feature">
+            <span class="security-feature__icon"><span data-icon="snowflake" data-size="19"></span></span>
+            <h3>Instant card controls</h3>
+            <p>Misplaced your card? Freeze it in a tap, unfreeze it just as fast, and get on with your day.</p>
+          </article>
+          <article class="security-feature">
+            <span class="security-feature__icon"><span data-icon="headset" data-size="19"></span></span>
+            <h3>24/7 human support</h3>
+            <p>No phone trees, no “have you tried turning it off and on again.” Just real people who can actually help.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="container">
+        <div class="testimonials__heading">
+          <div>
+            <span class="eyebrow">The group chat approves</span>
+            <h2 class="section-title">Good banking. <em>Great word of mouth.</em></h2>
+          </div>
+          <div class="testimonials__rating">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar avatar--peach">PS</span>
+              <span class="avatar avatar--sky">MT</span>
+              <span class="avatar avatar--lime">ER</span>
+            </div>
+            <div>
+              <strong>4.9/5</strong>
+              <span style="display:block">from 8,200+ reviews</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial__quote">“The first bank that doesn't make me feel like I need a finance degree.”</p>
+            <div class="testimonial__person">
+              <span class="avatar avatar--peach">PS</span>
+              <div>
+                <div class="testimonial__name">Priya Shah</div>
+                <div class="testimonial__meta">Brooklyn, NY · Member since 2023</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial__quote">“I saved $3,200 for Japan without thinking about it. The goal buckets are <em>dangerous</em> in the best way.”</p>
+            <div class="testimonial__person">
+              <span class="avatar avatar--sky">MT</span>
+              <div>
+                <div class="testimonial__name">Marcus Thompson</div>
+                <div class="testimonial__meta">Austin, TX · Member since 2022</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial__quote">“Called support at 11pm about a card charge. A human picked up. A real, helpful human.”</p>
+            <div class="testimonial__person">
+              <span class="avatar avatar--lime">ER</span>
+              <div>
+                <div class="testimonial__name">Elena Rodriguez</div>
+                <div class="testimonial__meta">Portland, OR · Member since 2024</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <span class="eyebrow">Questions, answered</span>
+          <h2 class="section-title">The fine print,<br><em>in plain English.</em></h2>
+          <p class="faq-intro__copy">
+            Banking should be clear. If something isn't answered here, a real
+            person is always happy to help.
+          </p>
+          <button class="support-card" type="button" data-demo-support>
+            <span class="support-card__icon"><span data-icon="message-circle" data-size="17"></span></span>
+            <span style="text-align:left">
+              <span class="support-card__title">Still curious?</span>
+              <span class="support-card__sub">Average reply: 2 minutes</span>
+            </span>
+            <span class="support-card__arrow"><span data-icon="arrow-up-right" data-size="15"></span></span>
+          </button>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              Is Aurelia a real bank?
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__answer">
+              Not quite. Aurelia is an interactive front-end concept. Every account, balance,
+              rate, and transaction is fictional and stored locally in your browser. No real
+              financial services are offered, and no real money is involved.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              What does it cost to bank here?
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__answer">
+              Everyday Checking and High-Yield Savings have no monthly fees and no minimum
+              balance requirements. Reserve is $12 per month and includes premium perks.
+              In this demo, every price is illustrative.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              How does the 4.60% APY work?
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__answer">
+              In a real high-yield savings account, APY is the annual return you'd earn if
+              your balance stayed put for a year, including compounding interest. The rate
+              shown here is illustrative and variable. In the demo, you'll see a monthly
+              interest transaction already waiting for you.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              Can I freeze my card instantly?
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__answer">
+              Yes. Open the live demo, head to Cards, and use the freeze toggle. The card
+              visual updates immediately, and any attempted purchases would be declined in
+              a real implementation. Unfreezing is just as quick.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              What if I need help at 2am?
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__answer">
+              Aurelia promises 24/7 human support. This demo, however, is just you and your
+              browser. There's no live support team behind it, but the dashboard includes
+              plenty of clickable help and a full interactive experience.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              Is my data safe in this demo?
+              <span class="faq-item__plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__answer">
+              Everything stays in your browser's local storage. Don't enter real banking
+              details, passwords, or personal information. Use the demo access button on
+              the sign-in page and explore freely.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-panel__inner">
+            <span class="eyebrow">Your next chapter</span>
+            <h2 class="cta-panel__title">Your money is ready for its <em>glow-up.</em></h2>
+            <p class="cta-panel__copy">
+              Join a bank that makes the everyday feel a little lighter. Open an account
+              in minutes, or take the demo for a spin first.
+            </p>
+            <div class="cta-panel__actions">
+              <a class="btn btn--dark btn--lg" href="login.html?mode=signup">Open an account <span data-icon="arrow-right" data-size="17" class="icon--arrow"></span></a>
+              <a class="btn btn--ghost btn--lg" href="app.html?demo=1">Explore the demo</a>
+            </div>
+            <div class="cta-panel__note"><span data-icon="shield-check" data-size="13"></span> No real money, no pressure. Just a look around.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Aurelia home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36">
+                <rect width="36" height="36" rx="11" fill="#D9F27C"/>
+                <path d="M9.6 26.2C9.9 17.2 15.2 9.6 26.4 9.6c-.2 8.9-5.5 16.6-16.8 16.6Z" fill="#10231C"/>
+                <path d="M10 26c4.8-1.7 10.2-6 13.2-12.4" fill="none" stroke="#D9F27C" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>Aurelia</span>
+          </a>
+          <p class="footer-brand__copy">
+            A calmer place for your money. Checking, savings, and cards with fewer fees,
+            less friction, and much better design.
+          </p>
+          <div class="footer-newsletter">
+            <label for="footerEmail">A little money wisdom, occasionally.</label>
+            <form class="newsletter-form" id="newsletterForm" novalidate>
+              <input id="footerEmail" name="email" type="email" placeholder="Your email address" autocomplete="email" aria-label="Email address">
+              <button type="submit" aria-label="Subscribe to the newsletter"><span data-icon="arrow-right" data-size="16"></span></button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h3>Bank</h3>
+            <ul>
+              <li><a href="#accounts">Checking</a></li>
+              <li><a href="#accounts">High-Yield Savings</a></li>
+              <li><a href="#accounts">Reserve</a></li>
+              <li><a href="#accounts">Rates <span class="badge">New</span></a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="#why">Our story</a></li>
+              <li><a href="#security">Security</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="mailto:hello@aurelia.example">Say hello</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Get help</h3>
+            <ul>
+              <li><a href="#faq">Help center</a></li>
+              <li><a href="#security">Card controls</a></li>
+              <li><a href="#faq">Lost card</a></li>
+              <li><a href="#faq">Accessibility</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Legal</h3>
+            <ul>
+              <li><a href="legal.html#privacy">Privacy</a></li>
+              <li><a href="legal.html#terms">Terms</a></li>
+              <li><a href="legal.html#disclosures">Disclosures</a></li>
+              <li><a href="legal.html#cookies">Cookies</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-legal">
+          © <span data-year>2026</span> Aurelia Financial. A fictional banking concept built for
+          demonstration. All accounts, balances, rates, reviews, and transactions shown are
+          illustrative. Aurelia is not a bank and does not offer real financial services.
+        </p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span data-icon="instagram" data-size="14"></span></a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span data-icon="linkedin" data-size="14"></span></a>
+          <a href="mailto:hello@aurelia.example" aria-label="Email Aurelia"><span data-icon="mail" data-size="14"></span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
